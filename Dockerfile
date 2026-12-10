@@ -7,8 +7,7 @@ COPY pom.xml .
 COPY src ./src
 
 RUN apt-get update && apt-get install -y --no-install-recommends curl
-RUN curl -fSL -o /tmp/spring-boot-parent.pom https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.2.0/spring-boot-starter-parent-4.2.0.pom && head -n 5 /tmp/spring-boot-parent.pom && mvn -U -B clean package -DskipTests
-
+RUN curl -fSL -o /tmp/spring-boot-parent.pom https://maven-central-asia.storage-download.googleapis.com/maven2/org/springframework/boot/spring-boot-starter-parent/4.2.0/spring-boot-starter-parent-4.2.0.pom && head -n 5 /tmp/spring-boot-parent.pom
 FROM eclipse-temurin:24-jre
 
 WORKDIR /app
