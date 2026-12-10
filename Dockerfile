@@ -1,12 +1,12 @@
 
-FROM maven:3.9.9-eclipse-temurin-24 AS build
+FROM maven:3.9-eclipse-temurin-24 AS build
 
 WORKDIR /app
 
 COPY pom.xml .
 COPY src ./src
 
-RUN mvn -U clean package -DskipTests
+RUN mvn -U -B clean package -DskipTests
 
 FROM eclipse-temurin:24-jre
 
