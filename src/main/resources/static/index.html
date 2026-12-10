@@ -1,171 +1,3100 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Barista | Your AI Coffee Companion</title>
+
+    <title>Coffee Barista | Your Mood. Your Coffee.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+
     <style>
-        * { box-sizing: border-box; }
+
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5efe6;
+            font-family: 'DM Sans', sans-serif;
+            background: #f5eee5;
             color: #35251e;
+            overflow-x: hidden;
         }
 
         header {
-            padding: 22px 8%;
+            height: 70px;
+            padding: 0 6%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            background: #35251e;
+            justify-content: space-between;
+            background: #302019;
             color: #fff8ed;
+            position: relative;
+            z-index: 10;
         }
 
-        .logo { font-size: 23px; font-weight: bold; }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 23px;
+            font-weight: 900;
+        }
 
-        .hero {
+        .logo img {
+            width: 45px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 7px;
+            background: #f5eae2;
+        }
+
+        .header-text {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #e8d5c0;
+            font-weight: 700;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+
+        /* =========================================
+           PAGE 1 - WELCOME PAGE
+        ========================================= */
+
+        #namePage {
+            position: relative;
+            width: 100%;
+            height: calc(100svh - 70px);
+            min-height: 650px;
+            overflow: hidden;
+            background: #302019;
+        }
+
+        /* Coffee image gallery */
+
+        .gallery-background {
+            position: absolute;
+            inset: 0;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 4px;
+        }
+
+        .gallery-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(.65) saturate(.9);
+            transition: transform 5s ease;
+        }
+
+        .gallery-background img:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                120deg,
+                rgba(30, 16, 9, .45),
+                rgba(35, 20, 12, .18),
+                rgba(30, 16, 9, .55)
+            );
+        }
+
+        /* Welcome panel positioning */
+
+        .welcome-center {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+            z-index: 2;
+        }
+
+        /* Large circular welcome panel */
+
+        .welcome-circle {
+            position: relative;
+
+            width: min(700px, 94vw);
+            aspect-ratio: 1 / 1;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
             text-align: center;
-            padding: 65px 20px 35px;
+
+            padding: 65px 80px;
+
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle at 30% 20%,
+                #fffdf8 0%,
+                #f8eee1 55%,
+                #f0dfcc 100%
+            );
+
+            border: 8px solid #d6b48c;
+
+            outline: 2px solid rgba(255, 245, 224, .7);
+            outline-offset: 9px;
+
+            box-shadow:
+                0 0 0 18px rgba(255, 239, 216, .12),
+                0 25px 80px rgba(0, 0, 0, .38),
+                inset 0 0 35px rgba(180, 128, 78, .12);
+
+            backdrop-filter: blur(12px);
+
+            animation: circleAppear 1s ease both;
         }
 
-        .hero h1 {
-            font-family: Georgia, serif;
-            font-size: clamp(36px, 6vw, 58px);
+        @keyframes circleAppear {
+            from {
+                opacity: 0;
+                transform: scale(.88);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Welcome small heading */
+
+        .welcome-small {
+            color: #a36c42;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        /* Main welcome heading */
+
+        .welcome-circle h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(38px, 5vw, 57px);
+            font-weight: 900;
+            line-height: 1.15;
+            color: #39241a;
+            margin-bottom: 15px;
+        }
+
+        /* Typing tagline */
+
+        .welcome-tagline {
+            min-height: 38px;
+            margin-bottom: 30px;
+
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(18px, 2.2vw, 23px);
+            font-style: italic;
+            font-weight: 700;
+            color: #a36c42;
+
+            white-space: nowrap;
+            overflow: hidden;
+
+            border-right: 3px solid #a36c42;
+
+            animation: cursorBlink .75s step-end infinite;
+        }
+
+        @keyframes cursorBlink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        /* Decorative divider */
+
+        .welcome-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .welcome-divider::before,
+        .welcome-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #c69a6d
+            );
+        }
+
+        .welcome-divider::after {
+            transform: rotate(180deg);
+        }
+
+        .divider-icon {
+            color: #b47a4c;
+            font-size: 20px;
+        }
+
+        /* Welcome form */
+
+        .welcome-form {
+            width: 100%;
+            max-width: 510px;
+            text-align: left;
+        }
+
+        .welcome-form label {
+            display: block;
+            margin-bottom: 9px;
+            color: #624532;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .welcome-form select,
+        .welcome-form input {
+            width: 100%;
+            height: 56px;
+
+            padding: 0 19px;
+            margin-bottom: 19px;
+
+            border: 1.5px solid #d7bda1;
+            border-radius: 13px;
+
+            background: rgba(255, 255, 255, .88);
+            color: #39241a;
+
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+
+            outline: none;
+            transition: .25s;
+        }
+
+        .welcome-form select:focus,
+        .welcome-form input:focus {
+            border-color: #a36c42;
+            box-shadow: 0 0 0 4px rgba(163, 108, 66, .12);
+        }
+
+        .welcome-form input::placeholder {
+            color: #a18d7d;
+            font-weight: 500;
+        }
+
+        /* Continue button */
+
+        .continue-button {
+            width: 100%;
+            height: 60px;
+
+            border: none;
+            border-radius: 14px;
+
+            background: linear-gradient(
+                110deg,
+                #bd8555,
+                #86502f,
+                #603820
+            );
+
+            color: #fffaf2;
+
+            font-family: 'DM Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow: 0 9px 22px rgba(104, 61, 34, .25);
+
+            transition: all .3s ease;
+        }
+
+        .continue-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(104, 61, 34, .35);
+        }
+
+        .continue-button:active {
+            transform: scale(.98);
+        }
+
+        /* Bottom welcome text */
+
+        .welcome-bottom {
+            margin-top: 20px;
+            color: #987b63;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================================
+           PAGE 2 - COFFEE STUDIO
+        ========================================= */
+
+        #mainPage {
+            min-height: calc(100vh - 70px);
+            padding: 30px 4% 55px;
+
+            background:
+                radial-gradient(
+                    circle at 90% 10%,
+                    #ead7c1,
+                    transparent 30%
+                ),
+                #f4ece1;
+        }
+
+        /* Main heading */
+
+        .main-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .main-heading .eyebrow {
+            color: #98633e;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
             margin-bottom: 12px;
         }
 
-        .hero p { color: #78665a; font-size: 17px; }
-
-        .container {
-            max-width: 680px;
-            margin: 20px auto 70px;
-            padding: 35px;
-            background: #fffaf3;
-            border-radius: 20px;
-            box-shadow: 0 12px 40px #35251e12;
+        .main-heading h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(34px, 5vw, 55px);
+            margin-bottom: 10px;
         }
 
-        label {
-            display: block;
+        .main-heading p {
+            color: #816d5c;
+            line-height: 1.6;
+        }
+
+        /* Two-column layout */
+
+        .studio-layout {
+            display: grid;
+            grid-template-columns: minmax(290px, .8fr) minmax(0, 1.5fr);
+            gap: 25px;
+
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        /* Left selection panel */
+
+        .selection-panel {
+            background: #302019;
+            color: #fff8ed;
+            padding: 30px;
+            border-radius: 24px;
+        }
+
+        .panel-number {
+            color: #d3a36e;
+            font-size: 12px;
+            letter-spacing: 3px;
             font-weight: bold;
-            margin: 24px 0 12px;
         }
 
-        select {
+        .selection-panel h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .panel-description {
+            color: #d5bda7;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-top: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #f5dfc8;
+            margin-bottom: 12px;
+        }
+
+        .form-group select {
             width: 100%;
             padding: 15px;
-            border: 1px solid #dfd2c2;
-            border-radius: 10px;
-            background: white;
-            font-size: 16px;
+
+            background: #493328;
+            color: #fff8ed;
+
+            border: 1px solid #775541;
+            border-radius: 12px;
+
+            font-size: 15px;
+            font-family: 'DM Sans', sans-serif;
         }
 
-        button {
+        .selection-note {
+            margin-top: 25px;
+            padding: 14px;
+
+            background: #493328;
+            border-radius: 12px;
+
+            color: #e5c9a9;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Brew button */
+
+        .brew-button {
             width: 100%;
-            margin-top: 30px;
-            padding: 17px;
-            background: #75452d;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 17px;
-            font-weight: bold;
+            margin-top: 27px;
+            padding: 18px;
+
+            border: 0;
+            border-radius: 13px;
+
+            background: linear-gradient(
+                135deg,
+                #d8a46c,
+                #a76c3f
+            );
+
+            color: #2f1c13;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 1px;
+
             cursor: pointer;
+            transition: .3s;
         }
 
-        button:hover { background: #54301f; }
-        button:disabled { opacity: .6; cursor: wait; }
+        .brew-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, .2);
+        }
 
-        #result {
-            display: none;
-            margin-top: 30px;
+        .brew-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        /* Right result panel */
+
+        .result-panel {
+            min-width: 0;
+
+            padding: 27px;
+
+            background: #fffaf3;
+            border: 1px solid #e8d8c5;
+            border-radius: 24px;
+
+            box-shadow: 0 20px 45px #35251e12;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eadccc;
+            margin-bottom: 22px;
+        }
+
+        .result-header .eyebrow {
+            color: #a06c43;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .result-header h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 27px;
+            margin-top: 7px;
+        }
+
+        .status-pill {
+            background: #f1e4d3;
+            color: #795132;
+            padding: 9px 13px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Empty result */
+
+        .empty-state,
+        .loading-state {
+            min-height: 390px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
             padding: 25px;
-            background: #f5efe6;
-            border-radius: 14px;
-            line-height: 1.7;
-            white-space: pre-wrap;
         }
+
+        .empty-coffee {
+            width: 110px;
+            height: 110px;
+
+            display: grid;
+            place-items: center;
+
+            background: #f2e5d6;
+            border-radius: 50%;
+
+            font-size: 55px;
+            margin-bottom: 22px;
+
+            animation: floatCoffee 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCoffee {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        .empty-state h3,
+        .loading-state h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p,
+        .loading-state p {
+            max-width: 380px;
+            color: #887565;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Loading animation */
+
+        .loading-state {
+            display: none;
+        }
+
+        .loading-cup {
+            font-size: 65px;
+            animation: brew 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes brew {
+            from {
+                transform: rotate(-8deg);
+            }
+
+            to {
+                transform: rotate(8deg);
+            }
+        }
+
+        /* Recipe cards */
+
+        .recipe-grid {
+            display: none;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .recipe-card {
+            padding: 20px;
+
+            background: #f7eee3;
+            border: 1px solid #ead9c5;
+            border-radius: 16px;
+
+            animation: appear .4s ease both;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .recipe-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .card-icon {
+            width: 38px;
+            height: 38px;
+
+            display: grid;
+            place-items: center;
+
+            background: #e9d5bd;
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        .card-label {
+            color: #a06c43;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 19px;
+            margin-top: 3px;
+        }
+
+        .card-content {
+            color: #655346;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Special coffee name card */
+
+        .coffee-name-card {
+            background: #38251b;
+            border-color: #38251b;
+            color: #fff8ed;
+        }
+
+        .coffee-name-card .card-title,
+        .coffee-name-card .card-content {
+            color: #fff3e5;
+        }
+
+        .coffee-name-card .card-label {
+            color: #d8aa79;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
 
         footer {
             text-align: center;
-            padding: 25px;
+            padding: 22px;
             color: #78665a;
+            font-size: 13px;
         }
+
+
+        /* =========================================
+           COFFEE PREVIEW + FAVOURITES
+        ========================================= */
+        .coffee-preview {
+            margin-top: 24px;
+            padding: 14px;
+            border: 1px solid #775541;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #493328, #241710);
+            text-align: center;
+            overflow: hidden;
+        }
+        .preview-label { color: #d8aa79; font-size: 10px; font-weight: 900; letter-spacing: 2px; margin-bottom: 12px; }
+        .coffee-preview img { width: 100%; height: 190px; object-fit: cover; border-radius: 12px; display: block; transition: .35s; }
+        .preview-caption { color: #f4dfc8; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 14px; margin-top: 11px; line-height: 1.5; }
+        .favorite-button { margin-top: 17px; padding: 11px 16px; border: 1px solid #d7a875; border-radius: 30px; background: #f2dfc9; color: #38251b; font-weight: 900; letter-spacing: .6px; cursor: pointer; transition: .25s; }
+        .favorite-button:hover { transform: translateY(-2px); background: #fff3e4; }
+        .favorite-button.saved { background: #d5a16d; color: #241710; }
+        .favorites-section { margin-top: 24px; padding: 22px; background: #f7eee3; border: 1px solid #ead9c5; border-radius: 18px; }
+        .favorites-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+        .favorites-heading h3 { font-family:'Playfair Display',Georgia,serif; font-size:23px; margin-top:5px; }
+        .favorites-heading > span { background:#ead8c3; color:#795132; border-radius:30px; padding:7px 12px; font-size:12px; font-weight:800; white-space:nowrap; }
+        .favorites-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+        .favorite-item { background:#fffaf3; border:1px solid #ead9c5; border-radius:13px; padding:14px; }
+        .favorite-item h4 { font-family:'Playfair Display',Georgia,serif; font-size:17px; margin-bottom:6px; }
+        .favorite-item p { color:#796656; font-size:12px; line-height:1.5; }
+        .favorite-item button { margin-top:10px; margin-right:12px; border:0; background:transparent; color:#995b3c; font-weight:800; cursor:pointer; }
+        .favorites-empty { color:#887565; font-size:14px; }
+        .coffee-type-chip { display:inline-block; margin-top:8px; background:#ead8c3; color:#69452e; border-radius:20px; padding:5px 9px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:1px; }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            .studio-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            header {
+                height: 62px;
+                padding: 0 4%;
+            }
+
+            .logo {
+                font-size: 18px;
+                gap: 8px;
+            }
+
+            .logo img {
+                width: 38px;
+                height: 42px;
+            }
+
+            .header-text {
+                font-size: 8px;
+                letter-spacing: .5px;
+            }
+
+            #namePage {
+                height: calc(100svh - 62px);
+                min-height: 680px;
+            }
+
+            .gallery-background {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 1fr);
+            }
+
+            .welcome-circle {
+                width: min(520px, 94vw);
+                aspect-ratio: auto;
+                min-height: 570px;
+                padding: 35px 28px;
+                border-radius: 35px;
+            }
+
+            .welcome-circle h1 {
+                font-size: clamp(35px, 9vw, 46px);
+            }
+
+            .welcome-small {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .welcome-tagline {
+                font-size: 17px;
+                margin-bottom: 23px;
+            }
+
+            .welcome-form select,
+            .welcome-form input {
+                height: 52px;
+            }
+
+            .continue-button {
+                height: 55px;
+            }
+
+            #mainPage {
+                padding: 25px 13px 40px;
+            }
+
+            .selection-panel {
+                padding: 23px;
+            }
+
+            .result-panel {
+                padding: 17px;
+            }
+            .coffee-preview img { height: 170px; }
+            .favorites-section { padding: 16px; }
+
+            .result-header h2 {
+                font-size: 23px;
+            }
+
+            .recipe-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recipe-card.full-width {
+                grid-column: auto;
+            }
+
+        }
+
+        @media (min-width: 701px) and (max-height: 760px) {
+
+            .welcome-circle {
+                width: min(610px, 85vh);
+                padding: 40px 65px;
+            }
+
+            .welcome-small {
+                margin-bottom: 12px;
+            }
+
+            .welcome-circle h1 {
+                font-size: 43px;
+            }
+
+            .welcome-tagline {
+                margin-bottom: 18px;
+            }
+
+            .welcome-divider {
+                margin-bottom: 17px;
+            }
+
+            .welcome-form select,
+            .welcome-form input {
+                height: 48px;
+                margin-bottom: 13px;
+            }
+
+            .continue-button {
+                height: 52px;
+            }
+
+            .welcome-bottom {
+                margin-top: 13px;
+            }
+
+        }
+
+
+        /* =========================================
+           REFINED SIGNATURE COFFEE RESULT CARD
+           ========================================= */
+        .coffee-name-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+            padding: 25px 28px;
+            min-height: 0;
+            border: 1px solid rgba(226, 190, 151, .32);
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 92% 8%, rgba(196, 139, 87, .20), transparent 34%),
+                linear-gradient(125deg, #38251b 0%, #493126 58%, #2d1d16 100%);
+            box-shadow: 0 14px 34px rgba(56, 37, 27, .12);
+            overflow: hidden;
+        }
+
+        .coffee-name-card::after {
+            content: "☕";
+            position: absolute;
+            right: 28px;
+            top: 12px;
+            color: rgba(255, 239, 218, .07);
+            font-size: clamp(76px, 10vw, 126px);
+            line-height: 1;
+            pointer-events: none;
+            transform: rotate(-13deg);
+        }
+
+        .coffee-name-card .card-top {
+            position: relative;
+            z-index: 1;
+            gap: 14px;
+            margin: 0;
+            align-items: center;
+        }
+
+        .coffee-name-card .card-icon {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 15px;
+            background: #f0ddc6;
+            box-shadow: 0 5px 15px rgba(0,0,0,.12);
+            font-size: 22px;
+        }
+
+        .coffee-name-card .card-label {
+            color: #dcb184;
+            font-size: 10px;
+            letter-spacing: 2.4px;
+            line-height: 1.5;
+        }
+
+        .coffee-name-card .card-title {
+            color: #fff8ef;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 20px;
+            line-height: 1.25;
+            margin-top: 4px;
+        }
+
+        .signature-brew-main {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px 24px;
+            padding-left: 62px;
+        }
+
+        .coffee-name-card .signature-coffee-name {
+            flex: 1 1 250px;
+            color: #fff8ef;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(23px, 3vw, 31px);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -.35px;
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+
+        .signature-brew-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .coffee-name-card .coffee-type-chip {
+            margin: 0;
+            padding: 9px 13px;
+            border: 1px solid rgba(255, 238, 216, .18);
+            background: rgba(255, 240, 220, .12);
+            color: #f3d9bc;
+            font-size: 10px;
+            letter-spacing: 1.15px;
+            white-space: nowrap;
+        }
+
+        .coffee-name-card .favorite-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0;
+            min-height: 40px;
+            padding: 10px 16px;
+            border: 1px solid #e8c39e;
+            border-radius: 999px;
+            background: #f4e2cd;
+            color: #39261c;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .75px;
+            white-space: nowrap;
+            box-shadow: 0 5px 14px rgba(0,0,0,.12);
+        }
+
+        .coffee-name-card .favorite-button:hover {
+            background: #fff4e7;
+            transform: translateY(-2px);
+        }
+
+        .coffee-name-card .favorite-button.saved {
+            background: #d9ad7f;
+            border-color: #d9ad7f;
+            color: #2e1d14;
+        }
+
+        .favorite-heart {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        @media (max-width: 600px) {
+            .coffee-name-card {
+                padding: 20px;
+                gap: 16px;
+                border-radius: 18px;
+            }
+            .coffee-name-card::after {
+                right: 12px;
+                top: 12px;
+                font-size: 78px;
+            }
+            .signature-brew-main {
+                padding-left: 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+            .coffee-name-card .signature-coffee-name {
+                font-size: 25px;
+            }
+            .signature-brew-meta {
+                justify-content: flex-start;
+                width: 100%;
+            }
+            .coffee-name-card .favorite-button {
+                white-space: normal;
+            }
+        }
+
+
+
+        /* ===== SIGNATURE RECIPE EXPERIENCE: editorial coffee-card layout ===== */
+        .recipe-grid {
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .recipe-card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 220px;
+            padding: 25px 25px 23px;
+            border: 1px solid rgba(135, 94, 59, .16);
+            border-radius: 22px;
+            box-shadow: 0 8px 22px rgba(72, 46, 29, .045);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .recipe-card::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 132px;
+            height: 132px;
+            right: -48px;
+            top: -52px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            opacity: .075;
+            box-shadow: 0 0 0 14px currentColor, 0 0 0 28px currentColor;
+            pointer-events: none;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(72, 46, 29, .09);
+            border-color: rgba(135, 94, 59, .32);
+        }
+
+        .card-top {
+            position: relative;
+            z-index: 1;
+            gap: 13px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            border-radius: 15px;
+            font-size: 22px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+        }
+
+        .card-label {
+            font-size: 10px;
+            letter-spacing: 2.4px;
+            line-height: 1.5;
+        }
+
+        .card-title {
+            font-size: clamp(19px, 2vw, 22px);
+            line-height: 1.25;
+            margin-top: 4px;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #665447;
+        }
+
+        .ingredients-card {
+            background: linear-gradient(145deg, #fbf1e5 0%, #f5e7d7 100%);
+            border-top: 4px solid #bd956e;
+        }
+
+        .ingredients-card .card-icon {
+            background: #ead3b8;
+        }
+
+        .preparation-card {
+            background: linear-gradient(145deg, #f2eee6 0%, #e9e0d2 100%);
+            border-top: 4px solid #8d9a79;
+        }
+
+        .preparation-card .card-icon {
+            background: #dce1d0;
+        }
+
+        .mood-card {
+            background: linear-gradient(145deg, #f8eae5 0%, #f2ded7 100%);
+            border-top: 4px solid #c58c7d;
+        }
+
+        .mood-card .card-icon {
+            background: #efd0c6;
+        }
+
+        .taste-card {
+            background: linear-gradient(145deg, #fbf2dE 0%, #f4e7c6 100%);
+            border-top: 4px solid #c49a48;
+        }
+
+        .taste-card .card-icon {
+            background: #f0ddb0;
+        }
+
+        .story-card {
+            min-height: 150px;
+            padding: 27px 30px;
+            color: #fff4e7;
+            background:
+                radial-gradient(circle at 92% 10%, rgba(218,177,128,.2), transparent 27%),
+                linear-gradient(120deg, #39251b 0%, #563824 58%, #704c30 100%);
+            border: 0;
+            border-radius: 22px;
+        }
+
+        .story-card::after {
+            opacity: .055;
+        }
+
+        .story-card .card-icon {
+            color: #422b1d;
+            background: #e8c99f;
+        }
+
+        .story-card .card-label {
+            color: #e5bd91;
+        }
+
+        .story-card .card-title,
+        .story-card .card-content {
+            color: #fff4e7;
+        }
+
+        .story-card .card-content {
+            max-width: 900px;
+            font-size: 15px;
+            line-height: 1.95;
+        }
+
+        /* More breathing room between title and recipe copy */
+        .recipe-card .card-content:empty {
+            min-height: 34px;
+        }
+
+        @media (max-width: 760px) {
+            .recipe-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .recipe-card,
+            .story-card {
+                min-height: 0;
+                padding: 20px;
+                border-radius: 18px;
+            }
+
+            .card-icon {
+                width: 43px;
+                height: 43px;
+                flex-basis: 43px;
+            }
+
+            .story-card .card-content {
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .recipe-card {
+                transition: none;
+            }
+            .recipe-card:hover {
+                transform: none;
+            }
+        }
+
+
+        /* PANTRY TO POUR — second coffee experience */
+        .experience-switch{max-width:1450px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px;background:#eadbc9;border:1px solid #e1cdb7;border-radius:20px}
+        .experience-tab{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 18px;border:1px solid transparent;border-radius:14px;background:transparent;color:#654832;cursor:pointer;transition:.25s}
+        .experience-tab>span:first-child{font-size:26px}.experience-tab strong,.experience-tab small{display:block}.experience-tab strong{font-size:15px}.experience-tab small{font-size:11px;margin-top:3px;opacity:.75}
+        .experience-tab.active{background:#38251b;color:#fff4e6;box-shadow:0 7px 18px #38251b20}.experience-tab.active small{color:#e6c9aa}
+        .pantry-layout{max-width:1450px;margin:0 auto;display:grid;grid-template-columns:minmax(310px,.85fr) minmax(0,1.5fr);gap:24px;align-items:start}
+        .pantry-layout[hidden]{display:none!important}.pantry-input-panel{background:linear-gradient(155deg,#302019,#493123);color:#fff8ed;padding:28px;border-radius:24px;box-shadow:0 15px 40px #38251b18}
+        .pantry-input-panel h2,.pantry-empty-state h2,.pantry-loading h2{font-family:'Playfair Display',Georgia,serif;font-size:29px;margin:12px 0}.pantry-input-panel .panel-description{margin-bottom:22px}
+        .pantry-section-label{color:#d5a879;font-size:10px;font-weight:900;letter-spacing:2px;margin:23px 0 11px}
+        .ingredient-chip-list{display:flex;flex-wrap:wrap;gap:8px}.ingredient-chip{border:1px solid #80634e;background:#493328;color:#f6e5d2;border-radius:30px;padding:9px 12px;font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}.ingredient-chip:hover{transform:translateY(-2px);border-color:#e2b27d}.ingredient-chip.selected{background:#f0d6b6;color:#38251b;border-color:#f0d6b6;box-shadow:0 4px 12px #170e0928}
+        .pantry-custom-row{display:flex;gap:8px}.pantry-custom-row input,.pantry-select{min-width:0;width:100%;padding:13px 14px;border:1px solid #9b7c64;border-radius:12px;background:#fffaf4;color:#39271d;font:500 13px 'DM Sans',sans-serif;outline:none}.pantry-custom-row button{padding:0 15px;border:0;border-radius:12px;background:#d6a06c;color:#302019;font-weight:900;cursor:pointer}
+        .pantry-selected-wrap{margin-top:18px;padding:14px;background:#ffffff0b;border:1px solid #ffffff20;border-radius:14px}.pantry-selected-heading{display:flex;justify-content:space-between;align-items:center;color:#f5dfc8;font-size:12px}.pantry-selected-heading button{border:0;background:transparent;color:#d9ae83;font-size:11px;font-weight:800;cursor:pointer}.selected-pantry-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.selected-pantry-item{display:inline-flex;align-items:center;gap:6px;background:#f0ddc8;color:#493123;border-radius:20px;padding:6px 9px;font-size:11px;font-weight:800}.selected-pantry-item button{border:0;background:transparent;color:#71472f;font-size:14px;cursor:pointer}.pantry-empty-chip{font-size:11px;color:#c9b4a1}
+        .pantry-preference-label{display:block;margin:21px 0 9px;color:#f4dfc8;font-size:13px;font-weight:800}.pantry-select{background:#fffaf4}.pantry-generate-button{width:100%;margin-top:17px;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,#d7a06b,#f0d4b3);color:#38251b;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 20px #160c0825;transition:.2s}.pantry-generate-button:hover{transform:translateY(-2px);filter:brightness(1.04)}.pantry-generate-button:disabled{opacity:.65;cursor:wait;transform:none}.pantry-small-note{margin-top:12px;color:#d5bda7;font-size:11px;line-height:1.6}
+        .pantry-result-panel{min-height:520px;padding:26px;background:#fffaf3;border:1px solid #ead9c5;border-radius:24px;box-shadow:0 12px 34px #4931230b}.pantry-result-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #eadfD2;color:#99724f;font-size:10px;font-weight:900;letter-spacing:2px}.pantry-status{padding:8px 11px;border-radius:30px;background:#f1e4d4;color:#876342;font-size:9px;letter-spacing:.7px}
+        .pantry-empty-state,.pantry-loading{min-height:410px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}.pantry-empty-state>div,.pantry-spinner{font-size:55px}.pantry-empty-state p,.pantry-loading p{max-width:390px;color:#806e5d;line-height:1.8;font-size:14px}.pantry-loading[hidden],.pantry-recipe[hidden]{display:none!important}.pantry-spinner{animation:pantryPulse 1.2s infinite alternate}@keyframes pantryPulse{to{transform:scale(1.15) rotate(8deg)}}
+        .pantry-recipe{padding-top:20px}.pantry-recipe-hero{padding:23px;border-radius:18px;background:linear-gradient(125deg,#38251b,#65442f);color:#fff5e8}.pantry-recipe-kicker{color:#e1b47f;font-size:10px;font-weight:900;letter-spacing:2px}.pantry-recipe-hero h2{font:700 clamp(25px,3vw,36px) 'Playfair Display',Georgia,serif;margin:9px 0}.pantry-recipe-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pantry-recipe-badge{display:inline-block;padding:7px 11px;border-radius:30px;background:#f0ddc8;color:#493123;font-size:10px;font-weight:900;text-transform:uppercase}.pantry-favorite-button{border:1px solid #e5c39d;background:#f5e4d1;color:#38251b;border-radius:30px;padding:10px 14px;font-weight:900;cursor:pointer}.pantry-recipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.pantry-recipe-card{padding:18px;border:1px solid #ead9c5;border-radius:16px;background:#fbf3e9}.pantry-recipe-card h3{font:700 19px 'Playfair Display',Georgia,serif;margin-bottom:11px;color:#3d291f}.pantry-recipe-card p,.pantry-recipe-card li{font-size:13px;line-height:1.75;color:#756252}.pantry-recipe-card ul,.pantry-recipe-card ol{padding-left:19px}.pantry-recipe-card.full{grid-column:1/-1}.pantry-missing{margin-top:13px;padding:13px 15px;border-radius:13px;background:#f7e9d5;color:#765333;font-size:12px;line-height:1.6}.pantry-recipe-image{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-top:14px}
+        .shared-favorites{max-width:1450px;margin:24px auto 0}
+        @media(max-width:850px){.pantry-layout{grid-template-columns:1fr}.pantry-result-panel{min-height:400px}}
+        @media(max-width:600px){.experience-switch{grid-template-columns:1fr}.experience-tab{padding:12px}.pantry-input-panel,.pantry-result-panel{padding:18px}.pantry-recipe-grid{grid-template-columns:1fr}.pantry-recipe-card.full{grid-column:auto}.pantry-result-topline{align-items:flex-start;flex-direction:column}}
+        /* Remove empty-state space after a recipe is generated */
+.pantry-empty-state[hidden] {
+    display: none !important;
+}
     </style>
 </head>
+
+
 <body>
 
+<!-- =========================================
+     NAVIGATION BAR
+========================================= -->
+
 <header>
-    <div class="logo">☕ Coffee Barista</div>
-    <div>Powered by Gemini AI</div>
+
+    <div class="logo">
+
+        <img
+                src="/images/coffee-logo.webp"
+                alt="Coffee Barista Logo"
+        >
+
+        <span>Coffee Barista</span>
+
+    </div>
+
+    <div class="header-text" id="headerText">
+        YOUR PERSONAL COFFEE EXPERIENCE
+    </div>
+
 </header>
 
-<section class="hero">
-    <h1>Your mood. Your coffee.</h1>
-    <p>Tell us how you feel. Let AI brew something special.</p>
+
+<!-- =========================================
+     PAGE 1 - WELCOME PAGE
+========================================= -->
+
+<section id="namePage" class="page active">
+
+    <!-- Coffee image background -->
+
+    <div class="gallery-background">
+
+        <img src="/images/coffee-gallery-1.webp" alt="Coffee brewing">
+        <img src="/images/coffee-gallery-2.webp" alt="Coffee cup">
+        <img src="/images/coffee-gallery-3.webp" alt="Coffee preparation">
+        <img src="/images/coffee-gallery-4.webp" alt="Coffee cafe">
+        <img src="/images/coffee-gallery-5.webp" alt="Coffee beans">
+        <img src="/images/coffee-gallery-6.webp" alt="Coffee machine">
+        <img src="/images/coffee-gallery-7.webp" alt="Fresh coffee">
+        <img src="/images/coffee-gallery-8.webp" alt="Coffee latte">
+
+    </div>
+
+    <div class="gallery-overlay"></div>
+
+
+    <!-- Centre circle -->
+
+    <div class="welcome-center">
+
+        <div class="welcome-circle">
+
+            <div class="welcome-small" id="welcomeSmall">
+                WELCOME TO YOUR COFFEE WORLD
+            </div>
+
+            <h1 id="welcomeTitle">
+                Your mood.<br>
+                Your coffee.
+            </h1>
+
+            <div class="welcome-tagline" id="welcomeTagline"></div>
+
+            <div class="welcome-divider">
+                <span class="divider-icon">✦</span>
+            </div>
+
+
+            <!-- Language and name form -->
+
+            <div class="welcome-form">
+
+                <label for="languageSelect" id="languageLabel">
+                    Select Language
+                </label>
+
+                <select
+                        id="languageSelect"
+                        onchange="changeLanguage()"
+                >
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+                    <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+                    <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+                    <option value="ml">🇮🇳 മലയാളം (Malayalam)</option>
+                </select>
+
+
+                <label for="customerName" id="nameLabel">
+                    What should we call you?
+                </label>
+
+                <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your name..."
+                        maxlength="40"
+                >
+
+
+                <button
+                        class="continue-button"
+                        id="continueButton"
+                        onclick="enterCoffeeBarista()"
+                >
+                    Click to Kick You coffee Mood ☕
+                </button>
+
+            </div>
+
+
+            <div class="welcome-bottom" id="welcomeBottom">
+                MADE WITH LOVE & COFFEE
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<main class="container">
-    <label for="mood">How are you feeling today?</label>
-    <select id="mood">
-        <option value="sleepy">😴 Sleepy</option>
-        <option value="happy">😊 Happy</option>
-        <option value="stressed">😵 Stressed</option>
-        <option value="bored">🥱 Bored</option>
-        <option value="energetic">⚡ Energetic</option>
-        <option value="focused">🧠 Need focus</option>
-    </select>
 
-    <label for="temperature">What kind of coffee do you prefer?</label>
-    <select id="temperature">
-        <option value="any">Surprise me!</option>
-        <option value="hot">Hot coffee</option>
-        <option value="cold">Cold coffee</option>
-    </select>
+<!-- =========================================
+     PAGE 2 - MAIN COFFEE EXPERIENCE
+========================================= -->
 
-    <button id="brewButton" onclick="brewCoffee()">
-        ☕ Brew My Coffee
-    </button>
+<section id="mainPage" class="page">
 
-    <div id="result"></div>
-</main>
+    <div class="main-heading">
 
-<footer>Made with ☕ and a little Bengaluru madness.</footer>
+        <div class="eyebrow" id="mainEyebrow">
+            YOUR PERSONAL AI BARISTA
+        </div>
+
+        <h1 id="mainTitle">
+            Let's brew some happiness.
+        </h1>
+
+        <p id="personalSubtitle">
+            Choose your mood. Choose your coffee.
+            We'll handle the magic.
+        </p>
+
+    </div>
+
+
+    <div class="experience-switch" role="tablist" aria-label="Choose coffee experience">
+        <button class="experience-tab active" id="moodModeTab" type="button" onclick="switchExperience('mood')">
+            <span>☀</span><span><strong>Mood-based coffee</strong><small>Choose how you feel</small></span>
+        </button>
+        <button class="experience-tab" id="pantryModeTab" type="button" onclick="switchExperience('pantry')">
+            <span>🧺</span><span><strong>Pantry to Pour</strong><small>Use what you have at home</small></span>
+        </button>
+    </div>
+
+    <div class="studio-layout">
+
+
+        <!-- LEFT SIDE - USER OPTIONS -->
+
+        <aside class="selection-panel">
+
+            <div class="panel-number" id="panelNumber">
+                01 / YOUR COFFEE PROFILE
+            </div>
+
+            <h2 id="selectionTitle">
+                Tell us your vibe.
+            </h2>
+
+            <p class="panel-description" id="selectionDescription">
+                Your mood deserves its own coffee.
+                Pick your preferences and let our AI
+                barista create your perfect cup.
+            </p>
+
+
+            <!-- Mood selection -->
+
+            <div class="form-group">
+
+                <label for="mood" id="moodLabel">
+                    ☀ How are you feeling today?
+                </label>
+
+                <select id="mood">
+
+                    <option value="sleepy" id="moodSleepy">
+                        😴 Sleepy
+                    </option>
+
+                    <option value="happy" id="moodHappy">
+                        😊 Happy
+                    </option>
+
+                    <option value="stressed" id="moodStressed">
+                        😵 Stressed
+                    </option>
+
+                    <option value="bored" id="moodBored">
+                        🥱 Bored
+                    </option>
+
+                    <option value="energetic" id="moodEnergetic">
+                        ⚡ Energetic
+                    </option>
+
+                    <option value="focused" id="moodFocused">
+                        🧠 Need focus
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Coffee preference -->
+
+            <div class="form-group">
+
+                <label for="temperature" id="temperatureLabel">
+                    ☕ Your coffee preference
+                </label>
+
+                <select id="temperature">
+
+                    <option value="any" id="tempAny">
+                        ✨ Surprise me!
+                    </option>
+
+                    <option value="hot" id="tempHot">
+                        🔥 Hot coffee
+                    </option>
+
+                    <option value="cold" id="tempCold">
+                        🧊 Cold coffee
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="selection-note" id="selectionNote">
+                ✦ Your choices guide our AI to create a personalized coffee recommendation.
+            </div>
+
+
+            <button
+                    class="brew-button"
+                    id="brewButton"
+                    onclick="brewCoffee()"
+            >
+                BREW YOUR COFFEE ☕
+            </button>
+
+            <!-- LIVE COFFEE PREVIEW: updates after every brew -->
+            <div class="coffee-preview" id="coffeePreview">
+                <div class="preview-label">YOUR CUP, BEFORE THE FIRST SIP</div>
+                <img id="previewImage" src="/images/coffee-gallery-2.webp" alt="Coffee preview">
+                <div class="preview-caption" id="previewCaption">Your next favourite might be here.</div>
+            </div>
+
+        </aside>
+
+
+
+        <!-- RIGHT SIDE - GENERATED COFFEE -->
+
+        <section class="result-panel">
+
+            <div class="result-header">
+
+                <div>
+
+                    <div class="eyebrow" id="resultEyebrow">
+                        02 / YOUR PERSONAL BREW
+                    </div>
+
+                    <h2 id="resultTitle">
+                        Made just for you.
+                    </h2>
+
+                </div>
+
+                <div class="status-pill" id="statusPill">
+                    WAITING TO BREW
+                </div>
+
+            </div>
+
+
+            <!-- Initial empty state -->
+
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-coffee">
+                    ☕
+                </div>
+
+                <h3 id="emptyTitle">
+                    Your coffee story starts here.
+                </h3>
+
+                <p id="emptyDescription">
+                    Choose your mood and coffee preference
+                    on the left. Your personalized AI coffee
+                    recipe will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- Loading state -->
+
+            <div class="loading-state" id="loadingState">
+
+                <div class="loading-cup">
+                    ☕
+                </div>
+
+                <h3 id="loadingTitle">
+                    Your barista is brewing...
+                </h3>
+
+                <p id="loadingDescription">
+                    Mixing your mood with a little coffee magic.
+                </p>
+
+            </div>
+
+
+            <!-- Recipe cards -->
+
+            <div class="recipe-grid" id="recipeGrid">
+
+
+                <!-- Coffee name -->
+
+                <article class="recipe-card coffee-name-card full-width">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+                            ☕
+                        </div>
+
+                        <div>
+
+                            <div class="card-label" id="nameCardLabel">
+                                YOUR SIGNATURE BREW
+                            </div>
+
+                            <h3 class="card-title" id="nameCardTitle">
+                                Coffee Name
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="signature-brew-main">
+                        <div class="card-content signature-coffee-name" id="coffeeName"></div>
+                        <div class="signature-brew-meta">
+                            <span class="coffee-type-chip" id="coffeeTypeDisplay">HOT COFFEE</span>
+                            <button class="favorite-button" id="favoriteButton" onclick="toggleCurrentFavorite()">
+                                <span class="favorite-heart" aria-hidden="true">♡</span>
+                                <span class="favorite-button-text">ADD TO FAVOURITES</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- Ingredients -->
+
+                <article class="recipe-card ingredients-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+                            🥛
+                        </div>
+
+                        <div>
+
+                            <div class="card-label" id="ingredientsLabel">
+                                WHAT GOES IN
+                            </div>
+
+                            <h3 class="card-title" id="ingredientsTitle">
+                                Ingredients
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-content" id="ingredients"></div>
+
+                </article>
+
+
+                <!-- Preparation -->
+
+                <article class="recipe-card preparation-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+                            👨‍🍳
+                        </div>
+
+                        <div>
+
+                            <div class="card-label" id="stepsLabel">
+                                THE BREWING PROCESS
+                            </div>
+
+                            <h3 class="card-title" id="stepsTitle">
+                                Preparation
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-content" id="steps"></div>
+
+                </article>
+
+
+                <!-- Mood match -->
+
+                <article class="recipe-card mood-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+                            💭
+                        </div>
+
+                        <div>
+
+                            <div class="card-label" id="moodMatchLabel">
+                                MOOD MATCH
+                            </div>
+
+                            <h3 class="card-title" id="moodMatchTitle">
+                                Why this coffee?
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-content" id="moodMatch"></div>
+
+                </article>
+
+
+                <!-- Taste -->
+
+                <article class="recipe-card taste-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+                            ✨
+                        </div>
+
+                        <div>
+
+                            <div class="card-label" id="tasteLabel">
+                                THE FLAVOUR
+                            </div>
+
+                            <h3 class="card-title" id="tasteTitle">
+                                Taste notes
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-content" id="taste"></div>
+
+                </article>
+
+
+                <!-- Coffee story -->
+
+                <article class="recipe-card full-width story-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+                            📖
+                        </div>
+
+                        <div>
+
+                            <div class="card-label" id="storyLabel">
+                                A LITTLE COFFEE MAGIC
+                            </div>
+
+                            <h3 class="card-title" id="storyTitle">
+                                The coffee story
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-content" id="story"></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- PANTRY TO POUR EXPERIENCE -->
+    <section class="pantry-layout" id="pantryLayout" hidden>
+        <aside class="pantry-input-panel">
+            <div class="panel-number">01 / YOUR HOME PANTRY</div>
+            <h2>What's in your kitchen?</h2>
+            <p class="panel-description">Pick ingredients you already have, or type your own. Our AI barista will create a coffee recipe around them.</p>
+
+            <div class="pantry-section-label">QUICK ADD INGREDIENTS</div>
+            <div class="ingredient-chip-list" id="ingredientChipList">
+                <button type="button" class="ingredient-chip" data-ingredient="Coffee powder" onclick="togglePantryIngredient(this)">☕ Coffee powder</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Instant coffee" onclick="togglePantryIngredient(this)">🥄 Instant coffee</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Milk" onclick="togglePantryIngredient(this)">🥛 Milk</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Oat milk" onclick="togglePantryIngredient(this)">🌾 Oat milk</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Sugar" onclick="togglePantryIngredient(this)">🍬 Sugar</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Honey" onclick="togglePantryIngredient(this)">🍯 Honey</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Cocoa powder" onclick="togglePantryIngredient(this)">🍫 Cocoa</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Chocolate syrup" onclick="togglePantryIngredient(this)">🍫 Chocolate syrup</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Cinnamon" onclick="togglePantryIngredient(this)">✨ Cinnamon</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Vanilla essence" onclick="togglePantryIngredient(this)">🌼 Vanilla</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Ice cubes" onclick="togglePantryIngredient(this)">🧊 Ice cubes</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Whipped cream" onclick="togglePantryIngredient(this)">🍦 Whipped cream</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Cardamom" onclick="togglePantryIngredient(this)">🌿 Cardamom</button>
+                <button type="button" class="ingredient-chip" data-ingredient="Condensed milk" onclick="togglePantryIngredient(this)">🥫 Condensed milk</button>
+            </div>
+
+            <div class="pantry-section-label">OR ADD YOUR OWN</div>
+            <div class="pantry-custom-row">
+                <input id="customIngredientInput" type="text" maxlength="80" placeholder="e.g. almond butter, jaggery..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomPantryIngredient();}">
+                <button type="button" onclick="addCustomPantryIngredient()">ADD +</button>
+            </div>
+            <div class="pantry-selected-wrap">
+                <div class="pantry-selected-heading"><strong>Your ingredients</strong><button type="button" onclick="clearPantryIngredients()">Clear all</button></div>
+                <div id="selectedPantryIngredients" class="selected-pantry-list"><span class="pantry-empty-chip">Your selected ingredients will appear here.</span></div>
+            </div>
+
+            <label class="pantry-preference-label" for="pantryTemperature">What would you like?</label>
+            <select id="pantryTemperature" class="pantry-select">
+                <option value="any">✨ Surprise me</option>
+                <option value="hot">🔥 Hot coffee</option>
+                <option value="cold">🧊 Cold coffee</option>
+            </select>
+            <button class="pantry-generate-button" id="pantryGenerateButton" type="button" onclick="generatePantryRecipe()">CREATE MY PANTRY COFFEE ✨</button>
+            <p class="pantry-small-note">Our barista prioritises what you have. Anything extra will be clearly marked as optional or missing.</p>
+        </aside>
+
+        <section class="pantry-result-panel">
+            <div class="pantry-result-topline"><span>02 / AI PANTRY CREATION</span><span id="pantryStatus" class="pantry-status">WAITING FOR INGREDIENTS</span></div>
+            <div id="pantryEmpty" class="pantry-empty-state"><div>🧺</div><h2>Your pantry. Your possibilities.</h2><p>Add a few ingredients and let AI turn your kitchen basics into a coffee worth slowing down for.</p></div>
+            <div id="pantryLoading" class="pantry-loading" hidden><div class="pantry-spinner">☕</div><h2>Creating your kitchen magic...</h2><p>Checking flavour combinations and building your recipe.</p></div>
+            <div id="pantryRecipe" class="pantry-recipe" hidden></div>
+        </section>
+    </section>
+
+    <!-- Shared favourites for both coffee experiences -->
+    <section class="favorites-section shared-favorites" id="favoritesSection">
+        <div class="favorites-heading"><div><div class="card-label">YOUR PERSONAL COLLECTION</div><h3>♡ Favourite coffees</h3></div><span id="favoriteCount">0 saved</span></div>
+        <div class="favorites-list" id="favoritesList"><p class="favorites-empty">Your favourite brews will be collected here.</p></div>
+    </section>
+
+</section>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer id="footer">
+    Made with ☕ and a little Bengaluru madness.
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
 
 <script>
-async function brewCoffee() {
-    const mood = document.getElementById("mood").value;
-    const temperature = document.getElementById("temperature").value;
-    const button = document.getElementById("brewButton");
-    const result = document.getElementById("result");
 
-    button.disabled = true;
-    button.textContent = "☕ Brewing your recommendation...";
-    result.style.display = "block";
-    result.textContent = "Your AI barista is thinking...";
+    /* =========================================
+       LANGUAGE TRANSLATIONS
+    ========================================= */
 
-    try {
-        const response = await fetch(
-            `/coffee?mood=${encodeURIComponent(mood)}&temperature=${encodeURIComponent(temperature)}`
-        );
+    const translations = {
 
-        if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(`HTTP ${response.status}: ${errorText}`);
+    en: {
+        welcomeSmall: "WELCOME TO YOUR COFFEE WORLD",
+        welcomeTitle: "Your mood.<br>Your coffee.",
+        tagline: "Sip, smile, repeat.",
+        language: "Select Language",
+        name: "What should we call you?",
+        placeholder: "Enter your name...",
+        continue: "Let's get started ☕",
+        bottom: "MADE WITH LOVE & COFFEE",
+
+        header: "YOUR PERSONAL COFFEE EXPERIENCE",
+
+        eyebrow: "YOUR PERSONAL AI BARISTA",
+        mainTitle: "Let's brew some happiness.",
+        subtitle: "Choose your mood. Choose your coffee. We'll handle the magic.",
+
+        panelNumber: "01 / YOUR COFFEE PROFILE",
+        selectionTitle: "Tell us your vibe.",
+        selectionDescription: "Your mood deserves its own coffee. Pick your preferences and let our AI barista create your perfect cup.",
+
+        moodLabel: "☀ How are you feeling today?",
+        temperatureLabel: "☕ Your coffee preference",
+
+        moods: [
+            "😴 Sleepy",
+            "😊 Happy",
+            "😵 Stressed",
+            "🥱 Bored",
+            "⚡ Energetic",
+            "🧠 Need focus"
+        ],
+
+        temperatures: [
+            "✨ Surprise me!",
+            "🔥 Hot coffee",
+            "🧊 Cold coffee"
+        ],
+
+        note: "✦ Your choices guide our AI to create a personalized coffee recommendation.",
+
+        brew: "BREW YOUR COFFEE ☕",
+
+        resultEyebrow: "02 / YOUR PERSONAL BREW",
+        resultTitle: "Made just for you.",
+        status: "WAITING TO BREW",
+
+        emptyTitle: "Your coffee story starts here.",
+        emptyDescription: "Choose your mood and coffee preference on the left. Your personalized AI coffee recipe will appear here.",
+
+        loadingTitle: "Your barista is brewing...",
+        loadingDescription: "Mixing your mood with a little coffee magic.",
+
+        nameCardLabel: "YOUR SIGNATURE BREW",
+        nameCardTitle: "Coffee Name",
+
+        ingredientsLabel: "WHAT GOES IN",
+        ingredientsTitle: "Ingredients",
+
+        stepsLabel: "THE BREWING PROCESS",
+        stepsTitle: "Preparation",
+
+        moodMatchLabel: "MOOD MATCH",
+        moodMatchTitle: "Why this coffee?",
+
+        tasteLabel: "THE FLAVOUR",
+        tasteTitle: "Taste notes",
+
+        storyLabel: "A LITTLE COFFEE MAGIC",
+        storyTitle: "The coffee story",
+
+        footer: "Made with ☕ and a little Bengaluru madness."
+    },
+
+
+    ta: {
+        welcomeSmall: "உங்கள் காபி உலகிற்கு வரவேற்கிறோம்",
+        welcomeTitle: "உங்கள் மனநிலை.<br>உங்கள் காபி.",
+        tagline: "பருகுங்கள், புன்னகையுங்கள்!",
+        language: "மொழியைத் தேர்ந்தெடுக்கவும்",
+        name: "உங்களை எப்படி அழைக்கலாம்?",
+        placeholder: "உங்கள் பெயரை உள்ளிடவும்...",
+        continue: "தொடங்கலாம் ☕",
+        bottom: "அன்புடனும் காபியுடனும்",
+
+        header: "உங்களுக்கான தனிப்பட்ட காபி அனுபவம்",
+
+        eyebrow: "உங்கள் AI காபி நிபுணர்",
+        mainTitle: "மகிழ்ச்சியை காய்ச்சுவோம்!",
+        subtitle: "உங்கள் மனநிலையையும் காபியையும் தேர்ந்தெடுங்கள். மற்றதை நாங்கள் பார்த்துக்கொள்கிறோம்.",
+
+        panelNumber: "01 / உங்கள் காபி விருப்பங்கள்",
+        selectionTitle: "உங்கள் மனநிலையைச் சொல்லுங்கள்.",
+        selectionDescription: "உங்கள் மனநிலைக்கு ஏற்ற காபியைத் தேர்ந்தெடுக்க எங்கள் AI உதவும்.",
+
+        moodLabel: "☀ இன்று உங்கள் மனநிலை எப்படி?",
+        temperatureLabel: "☕ உங்கள் காபி விருப்பம்",
+
+        moods: [
+            "😴 தூக்கமாக உள்ளது",
+            "😊 மகிழ்ச்சி",
+            "😵 மன அழுத்தம்",
+            "🥱 சலிப்பு",
+            "⚡ உற்சாகம்",
+            "🧠 கவனம் தேவை"
+        ],
+
+        temperatures: [
+            "✨ ஆச்சரியப்படுத்துங்கள்!",
+            "🔥 சூடான காபி",
+            "🧊 குளிர்ந்த காபி"
+        ],
+
+        note: "✦ உங்கள் விருப்பங்களுக்கு ஏற்ப AI காபி பரிந்துரையை உருவாக்கும்.",
+
+        brew: "உங்கள் காபியைத் தயாரிக்கவும் ☕",
+
+        resultEyebrow: "02 / உங்களுக்கான காபி",
+        resultTitle: "உங்களுக்காகவே தயாரிக்கப்பட்டது.",
+        status: "தயாராக காத்திருக்கிறது",
+
+        emptyTitle: "உங்கள் காபிக் கதை இங்கே தொடங்குகிறது.",
+        emptyDescription: "இடதுபுறத்தில் உங்கள் மனநிலையையும் காபி விருப்பத்தையும் தேர்ந்தெடுக்கவும்.",
+
+        loadingTitle: "உங்கள் காபி தயாராகிறது...",
+        loadingDescription: "உங்கள் மனநிலையுடன் காபி மாயம் கலக்கப்படுகிறது.",
+
+        nameCardLabel: "உங்கள் சிறப்பு காபி",
+        nameCardTitle: "காபியின் பெயர்",
+
+        ingredientsLabel: "தேவையான பொருட்கள்",
+        ingredientsTitle: "பொருட்கள்",
+
+        stepsLabel: "தயாரிக்கும் முறை",
+        stepsTitle: "செய்முறை",
+
+        moodMatchLabel: "மனநிலை பொருத்தம்",
+        moodMatchTitle: "இந்த காபி ஏன்?",
+
+        tasteLabel: "சுவை",
+        tasteTitle: "சுவை குறிப்புகள்",
+
+        storyLabel: "காபியின் சிறிய கதை",
+        storyTitle: "காபியின் கதை",
+
+        footer: "அன்புடனும் காபியுடனும் தயாரிக்கப்பட்டது."
+    },
+
+
+    hi: {
+        welcomeSmall: "आपकी कॉफी की दुनिया में आपका स्वागत है",
+        welcomeTitle: "आपका मूड।<br>आपकी कॉफी।",
+        tagline: "घूंट लें, मुस्कुराएं!",
+        language: "भाषा चुनें",
+        name: "हम आपको किस नाम से बुलाएं?",
+        placeholder: "अपना नाम लिखें...",
+        continue: "शुरू करें ☕",
+        bottom: "प्यार और कॉफी के साथ",
+
+        header: "आपका व्यक्तिगत कॉफी अनुभव",
+
+        eyebrow: "आपका व्यक्तिगत AI बरिस्ता",
+        mainTitle: "खुशियों की कॉफी बनाएं।",
+        subtitle: "अपना मूड और कॉफी चुनें। बाकी हम संभालेंगे।",
+
+        panelNumber: "01 / आपकी कॉफी पसंद",
+        selectionTitle: "अपना मूड बताएं।",
+        selectionDescription: "आपके मूड के अनुसार हमारी AI आपके लिए खास कॉफी बनाएगी।",
+
+        moodLabel: "☀ आज आपका मूड कैसा है?",
+        temperatureLabel: "☕ आपकी कॉफी पसंद",
+
+        moods: [
+            "😴 नींद आ रही है",
+            "😊 खुश",
+            "😵 तनाव में",
+            "🥱 बोर हो रहे हैं",
+            "⚡ ऊर्जावान",
+            "🧠 ध्यान चाहिए"
+        ],
+
+        temperatures: [
+            "✨ मुझे सरप्राइज करें!",
+            "🔥 गर्म कॉफी",
+            "🧊 ठंडी कॉफी"
+        ],
+
+        note: "✦ आपकी पसंद के अनुसार AI कॉफी की सिफारिश करेगा।",
+
+        brew: "अपनी कॉफी बनाएं ☕",
+
+        resultEyebrow: "02 / आपकी खास कॉफी",
+        resultTitle: "सिर्फ आपके लिए।",
+        status: "बनाने के लिए तैयार",
+
+        emptyTitle: "आपकी कॉफी की कहानी यहां शुरू होती है।",
+        emptyDescription: "बाईं ओर अपना मूड और कॉफी पसंद चुनें।",
+
+        loadingTitle: "आपकी कॉफी तैयार हो रही है...",
+        loadingDescription: "आपके मूड में कॉफी का जादू मिलाया जा रहा है।",
+
+        nameCardLabel: "आपकी खास कॉफी",
+        nameCardTitle: "कॉफी का नाम",
+
+        ingredientsLabel: "सामग्री",
+        ingredientsTitle: "सामग्री",
+
+        stepsLabel: "बनाने की प्रक्रिया",
+        stepsTitle: "तैयारी",
+
+        moodMatchLabel: "मूड के अनुसार",
+        moodMatchTitle: "यह कॉफी क्यों?",
+
+        tasteLabel: "स्वाद",
+        tasteTitle: "स्वाद की जानकारी",
+
+        storyLabel: "कॉफी की कहानी",
+        storyTitle: "कॉफी की कहानी",
+
+        footer: "प्यार और कॉफी के साथ बनाया गया।"
+    },
+
+
+    bn: {
+        welcomeSmall: "আপনার কফির জগতে স্বাগতম",
+        welcomeTitle: "আপনার মেজাজ।<br>আপনার কফি।",
+        tagline: "চুমুক দিন, হাসুন!",
+        language: "ভাষা নির্বাচন করুন",
+        name: "আপনাকে কী নামে ডাকব?",
+        placeholder: "আপনার নাম লিখুন...",
+        continue: "শুরু করা যাক ☕",
+        bottom: "ভালোবাসা ও কফি দিয়ে তৈরি",
+
+        header: "আপনার ব্যক্তিগত কফির অভিজ্ঞতা",
+
+        eyebrow: "আপনার ব্যক্তিগত AI বারিস্তা",
+        mainTitle: "আনন্দের কফি তৈরি করি।",
+        subtitle: "আপনার মেজাজ এবং কফি বেছে নিন। বাকিটা আমাদের দায়িত্ব।",
+
+        panelNumber: "01 / আপনার কফির পছন্দ",
+        selectionTitle: "আপনার মেজাজ জানান।",
+        selectionDescription: "আপনার মেজাজ অনুযায়ী AI আপনার জন্য বিশেষ কফি তৈরি করবে।",
+
+        moodLabel: "☀ আজ আপনার মেজাজ কেমন?",
+        temperatureLabel: "☕ আপনার কফির পছন্দ",
+
+        moods: [
+            "😴 ঘুম পাচ্ছে",
+            "😊 খুশি",
+            "😵 চাপে আছি",
+            "🥱 বিরক্ত",
+            "⚡ উদ্যমী",
+            "🧠 মনোযোগ দরকার"
+        ],
+
+        temperatures: [
+            "✨ আমাকে চমকে দিন!",
+            "🔥 গরম কফি",
+            "🧊 ঠান্ডা কফি"
+        ],
+
+        note: "✦ আপনার পছন্দ অনুযায়ী AI কফির পরামর্শ তৈরি করবে।",
+
+        brew: "আপনার কফি তৈরি করুন ☕",
+
+        resultEyebrow: "02 / আপনার বিশেষ কফি",
+        resultTitle: "শুধুমাত্র আপনার জন্য।",
+        status: "তৈরির অপেক্ষায়",
+
+        emptyTitle: "আপনার কফির গল্প এখানে শুরু।",
+        emptyDescription: "বাম পাশে আপনার মেজাজ ও কফির পছন্দ নির্বাচন করুন।",
+
+        loadingTitle: "আপনার কফি তৈরি হচ্ছে...",
+        loadingDescription: "আপনার মেজাজের সঙ্গে কফির জাদু মেশানো হচ্ছে।",
+
+        nameCardLabel: "আপনার বিশেষ কফি",
+        nameCardTitle: "কফির নাম",
+
+        ingredientsLabel: "উপকরণ",
+        ingredientsTitle: "উপকরণ",
+
+        stepsLabel: "তৈরির পদ্ধতি",
+        stepsTitle: "প্রস্তুতি",
+
+        moodMatchLabel: "মেজাজের সঙ্গে মানানসই",
+        moodMatchTitle: "এই কফি কেন?",
+
+        tasteLabel: "স্বাদ",
+        tasteTitle: "স্বাদের বিবরণ",
+
+        storyLabel: "কফির গল্প",
+        storyTitle: "কফির গল্প",
+
+        footer: "ভালোবাসা ও কফি দিয়ে তৈরি।"
+    },
+
+
+    ml: {
+        welcomeSmall: "നിങ്ങളുടെ കോഫി ലോകത്തിലേക്ക് സ്വാഗതം",
+        welcomeTitle: "നിങ്ങളുടെ മൂഡ്.<br>നിങ്ങളുടെ കോഫി.",
+        tagline: "കുടിക്കൂ, പുഞ്ചിരിക്കൂ!",
+        language: "ഭാഷ തിരഞ്ഞെടുക്കുക",
+        name: "നിങ്ങളെ എന്താണ് വിളിക്കേണ്ടത്?",
+        placeholder: "നിങ്ങളുടെ പേര് നൽകുക...",
+        continue: "തുടങ്ങാം ☕",
+        bottom: "സ്നേഹത്തോടെയും കോഫിയോടെയും",
+
+        header: "നിങ്ങളുടെ വ്യക്തിഗത കോഫി അനുഭവം",
+
+        eyebrow: "നിങ്ങളുടെ വ്യക്തിഗത AI ബാരിസ്റ്റ",
+        mainTitle: "സന്തോഷം നിറഞ്ഞ കോഫി തയ്യാറാക്കാം.",
+        subtitle: "നിങ്ങളുടെ മൂഡും കോഫിയും തിരഞ്ഞെടുക്കൂ. ബാക്കി ഞങ്ങൾ നോക്കാം.",
+
+        panelNumber: "01 / നിങ്ങളുടെ കോഫി ഇഷ്ടങ്ങൾ",
+        selectionTitle: "നിങ്ങളുടെ മൂഡ് പറയൂ.",
+        selectionDescription: "നിങ്ങളുടെ മൂഡിന് അനുയോജ്യമായ കോഫി AI തയ്യാറാക്കും.",
+
+        moodLabel: "☀ ഇന്ന് നിങ്ങളുടെ മൂഡ് എങ്ങനെയാണ്?",
+        temperatureLabel: "☕ നിങ്ങളുടെ കോഫി ഇഷ്ടം",
+
+        moods: [
+            "😴 ഉറക്കം വരുന്നു",
+            "😊 സന്തോഷം",
+            "😵 സമ്മർദ്ദം",
+            "🥱 ബോറടിക്കുന്നു",
+            "⚡ ഊർജ്ജസ്വലം",
+            "🧠 ശ്രദ്ധ വേണം"
+        ],
+
+        temperatures: [
+            "✨ എന്നെ അത്ഭുതപ്പെടുത്തൂ!",
+            "🔥 ചൂടുള്ള കോഫി",
+            "🧊 തണുത്ത കോഫി"
+        ],
+
+        note: "✦ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പുകൾ അനുസരിച്ച് AI കോഫി നിർദ്ദേശം നൽകും.",
+
+        brew: "നിങ്ങളുടെ കോഫി തയ്യാറാക്കൂ ☕",
+
+        resultEyebrow: "02 / നിങ്ങളുടെ പ്രത്യേക കോഫി",
+        resultTitle: "നിങ്ങൾക്കായി മാത്രം.",
+        status: "തയ്യാറാക്കാൻ കാത്തിരിക്കുന്നു",
+
+        emptyTitle: "നിങ്ങളുടെ കോഫി കഥ ഇവിടെ തുടങ്ങുന്നു.",
+        emptyDescription: "ഇടതുവശത്ത് നിങ്ങളുടെ മൂഡും കോഫി ഇഷ്ടവും തിരഞ്ഞെടുക്കൂ.",
+
+        loadingTitle: "നിങ്ങളുടെ കോഫി തയ്യാറാകുന്നു...",
+        loadingDescription: "നിങ്ങളുടെ മൂഡിനൊപ്പം കോഫിയുടെ മായാജാലം ചേരുന്നു.",
+
+        nameCardLabel: "നിങ്ങളുടെ പ്രത്യേക കോഫി",
+        nameCardTitle: "കോഫിയുടെ പേര്",
+
+        ingredientsLabel: "ചേരുവകൾ",
+        ingredientsTitle: "ചേരുവകൾ",
+
+        stepsLabel: "തയ്യാറാക്കുന്ന വിധം",
+        stepsTitle: "തയ്യാറാക്കൽ",
+
+        moodMatchLabel: "മൂഡ് പൊരുത്തം",
+        moodMatchTitle: "എന്തുകൊണ്ട് ഈ കോഫി?",
+
+        tasteLabel: "രുചി",
+        tasteTitle: "രുചി വിവരണം",
+
+        storyLabel: "കോഫിയുടെ കഥ",
+        storyTitle: "കോഫിയുടെ കഥ",
+
+        footer: "സ്നേഹത്തോടെയും കോഫിയോടെയും തയ്യാറാക്കിയത്."
+    }
+
+    };
+
+
+    /* =========================================
+       TYPEWRITER ANIMATION
+    ========================================= */
+
+    let taglineTimer;
+
+    function animateTagline(text) {
+
+        const element = document.getElementById("welcomeTagline");
+
+        clearInterval(taglineTimer);
+
+        element.textContent = "";
+
+        let index = 0;
+
+        taglineTimer = setInterval(() => {
+
+            if (index < text.length) {
+
+                element.textContent += text.charAt(index);
+                index++;
+
+            } else {
+
+                clearInterval(taglineTimer);
+
+            }
+
+        }, 90);
+
+    }
+
+
+    /* =========================================
+       APPLY SELECTED LANGUAGE
+    ========================================= */
+
+    let customerName = "";
+    let selectedLanguage = "en";
+
+    function changeLanguage() {
+
+        selectedLanguage =
+            document.getElementById("languageSelect").value;
+
+        const t = translations[selectedLanguage];
+
+        // Welcome page
+
+        document.getElementById("welcomeSmall").textContent = t.welcomeSmall;
+        document.getElementById("welcomeTitle").innerHTML = t.welcomeTitle;
+
+        // Type the tagline in the selected language
+        animateTagline(t.tagline);
+
+        document.getElementById("languageLabel").textContent = t.language;
+        document.getElementById("nameLabel").textContent = t.name;
+        document.getElementById("customerName").placeholder = t.placeholder;
+        document.getElementById("continueButton").textContent = t.continue;
+        document.getElementById("welcomeBottom").textContent = t.bottom;
+
+        // Header
+
+        document.getElementById("headerText").textContent = t.header;
+
+        // Main page heading
+
+        document.getElementById("mainEyebrow").textContent = t.eyebrow;
+        document.getElementById("mainTitle").textContent = t.mainTitle;
+        document.getElementById("personalSubtitle").textContent = t.subtitle;
+
+        // Selection panel
+
+        document.getElementById("panelNumber").textContent = t.panelNumber;
+        document.getElementById("selectionTitle").textContent = t.selectionTitle;
+        document.getElementById("selectionDescription").textContent = t.selectionDescription;
+
+        document.getElementById("moodLabel").textContent = t.moodLabel;
+        document.getElementById("temperatureLabel").textContent = t.temperatureLabel;
+
+        // Mood options
+
+        const moodIds = [
+            "moodSleepy",
+            "moodHappy",
+            "moodStressed",
+            "moodBored",
+            "moodEnergetic",
+            "moodFocused"
+        ];
+
+        moodIds.forEach((id, i) => {
+            document.getElementById(id).textContent = t.moods[i];
+        });
+
+        // Temperature options
+
+        const tempIds = [
+            "tempAny",
+            "tempHot",
+            "tempCold"
+        ];
+
+        tempIds.forEach((id, i) => {
+            document.getElementById(id).textContent = t.temperatures[i];
+        });
+
+        document.getElementById("selectionNote").textContent = t.note;
+        document.getElementById("brewButton").textContent = t.brew;
+
+        // Result panel
+
+        document.getElementById("resultEyebrow").textContent = t.resultEyebrow;
+        document.getElementById("resultTitle").textContent = t.resultTitle;
+
+        // Do not overwrite the status if coffee is currently brewing
+        if (!document.getElementById("brewButton").disabled) {
+            document.getElementById("statusPill").textContent = t.status;
         }
 
-        const recommendation = await response.text();
-        result.textContent = recommendation;
+        document.getElementById("emptyTitle").textContent = t.emptyTitle;
+        document.getElementById("emptyDescription").textContent = t.emptyDescription;
 
-    } catch (error) {
-        result.textContent = "Something went wrong. Please try again.";
-    } finally {
-        button.disabled = false;
-        button.textContent = "☕ Brew My Coffee";
+        document.getElementById("loadingTitle").textContent = t.loadingTitle;
+        document.getElementById("loadingDescription").textContent = t.loadingDescription;
+
+        // Recipe card headings
+
+        document.getElementById("nameCardLabel").textContent = t.nameCardLabel;
+        document.getElementById("nameCardTitle").textContent = t.nameCardTitle;
+
+        document.getElementById("ingredientsLabel").textContent = t.ingredientsLabel;
+        document.getElementById("ingredientsTitle").textContent = t.ingredientsTitle;
+
+        document.getElementById("stepsLabel").textContent = t.stepsLabel;
+        document.getElementById("stepsTitle").textContent = t.stepsTitle;
+
+        document.getElementById("moodMatchLabel").textContent = t.moodMatchLabel;
+        document.getElementById("moodMatchTitle").textContent = t.moodMatchTitle;
+
+        document.getElementById("tasteLabel").textContent = t.tasteLabel;
+        document.getElementById("tasteTitle").textContent = t.tasteTitle;
+
+        document.getElementById("storyLabel").textContent = t.storyLabel;
+        document.getElementById("storyTitle").textContent = t.storyTitle;
+
+        document.getElementById("footer").textContent = t.footer;
+
     }
-}
+
+
+    /* =========================================
+       ENTER COFFEE BARISTA
+    ========================================= */
+
+    function enterCoffeeBarista() {
+
+        const input = document.getElementById("customerName");
+
+        customerName = input.value.trim();
+
+        if (!customerName) {
+
+            alert(translations[selectedLanguage].name);
+            input.focus();
+
+            return;
+        }
+
+        // Hide welcome page
+
+        document.getElementById("namePage").classList.remove("active");
+
+        // Show main page
+
+        document.getElementById("mainPage").classList.add("active");
+
+        const t = translations[selectedLanguage];
+
+        // Personalize welcome
+
+        document.getElementById("personalSubtitle").textContent =
+            customerName + "! " + t.subtitle;
+
+        window.scrollTo(0, 0);
+
+    }
+
+
+    /* =========================================
+       PARSE GEMINI RESPONSE
+    ========================================= */
+
+    function cleanText(text) {
+
+        return text
+            .replace(/\*\*/g, "")
+            .replace(/__/g, "")
+            .replace(/`/g, "")
+            .trim();
+
+    }
+
+
+    function parseRecommendation(response) {
+
+        const sections = {
+            name: "",
+            ingredients: "",
+            steps: "",
+            mood: "",
+            taste: "",
+            story: ""
+        };
+
+        const aliases = {
+
+            name: [
+                "coffee name",
+                "signature coffee",
+                "coffee"
+            ],
+
+            ingredients: [
+                "ingredients",
+                "what you need"
+            ],
+
+            steps: [
+                "preparation steps",
+                "brewing steps",
+                "preparation",
+                "instructions",
+                "steps"
+            ],
+
+            mood: [
+                "mood match",
+                "why this coffee",
+                "mood"
+            ],
+
+            taste: [
+                "taste notes",
+                "taste profile",
+                "taste",
+                "flavour",
+                "flavor"
+            ],
+
+            story: [
+                "coffee story",
+                "story behind the coffee",
+                "story"
+            ]
+
+        };
+
+        let current = null;
+
+        for (const line of response.split(/\r?\n/)) {
+
+            const cleaned = cleanText(line);
+
+            const normalized = cleaned
+                .replace(/^#+\s*/, "")
+                .replace(/^\d+[\).]\s*/, "")
+                .replace(/^[-•]\s*/, "")
+                .replace(/:$/, "")
+                .trim()
+                .toLowerCase();
+
+            let matched = null;
+
+            for (const key of Object.keys(aliases)) {
+
+                if (aliases[key].some(alias =>
+                    normalized === alias ||
+                    normalized.startsWith(alias + ":")
+                )) {
+
+                    matched = key;
+                    break;
+
+                }
+
+            }
+
+            if (matched) {
+
+                current = matched;
+
+                const colon = cleaned.indexOf(":");
+
+                if (colon !== -1) {
+
+                    sections[current] +=
+                        cleaned.substring(colon + 1).trim() + "\n";
+
+                }
+
+            } else if (current && cleaned) {
+
+                sections[current] += cleaned + "\n";
+
+            }
+
+        }
+
+        for (const key of Object.keys(sections)) {
+            sections[key] = sections[key].trim();
+        }
+
+        // Fallback if the response does not contain headings
+
+        if (!Object.values(sections).some(value => value)) {
+            sections.name = response.trim();
+        }
+
+        return sections;
+
+    }
+
+
+    /* =========================================
+       CURATED COFFEE MENU + ROTATION
+       Four different coffees for every mood/type.
+    ========================================= */
+
+    const coffeeMenu = {
+        sleepy: {
+            hot: [
+                "Wake-Up Filter Kaapi", "Golden Sunrise Cappuccino",
+                "Bold Bean Mocha", "Cardamom Energy Latte"
+            ],
+            cold: [
+                "Iced Espresso Spark", "Chilled Mocha Boost",
+                "Cold Brew Kickstart", "Vanilla Wake-Up Frappe"
+            ]
+        },
+        happy: {
+            hot: [
+                "Sunshine Honey Latte", "Caramel Smile Cappuccino",
+                "Happy Hazelnut Mocha", "Cinnamon Celebration Brew"
+            ],
+            cold: [
+                "Berry Happy Cold Coffee", "Iced Caramel Cloud",
+                "Vanilla Joy Frappe", "Chocolate Sunshine Shake"
+            ]
+        },
+        stressed: {
+            hot: [
+                "Calm Cocoa Latte", "Lavender Vanilla Warm Brew",
+                "Honey Cinnamon Comfort", "Silky Almond Cappuccino"
+            ],
+            cold: [
+                "Mint Chocolate Chill", "Iced Vanilla Calm",
+                "Coconut Cloud Cold Brew", "Gentle Mocha Cooler"
+            ]
+        },
+        bored: {
+            hot: [
+                "Choco Crunch Mocha", "Spiced Orange Cappuccino",
+                "Butterscotch Twist Latte", "Maple Cookie Macchiato"
+            ],
+            cold: [
+                "Cookies & Cream Frappe", "Iced Brownie Blast",
+                "Salted Caramel Crunch", "Mocha Swirl Cooler"
+            ]
+        },
+        energetic: {
+            hot: [
+                "Double Shot Power Espresso", "Ginger Jolt Americano",
+                "Dark Roast Turbo Latte", "Spiced Strong Filter Coffee"
+            ],
+            cold: [
+                "Nitro-Style Cold Brew", "Iced Double Shot Tonic",
+                "Citrus Espresso Rush", "Chilled Dark Mocha Charge"
+            ]
+        },
+        focused: {
+            hot: [
+                "Deep Focus Americano", "Classic Strong Flat White",
+                "Dark Cocoa Espresso", "Cinnamon Focus Filter"
+            ],
+            cold: [
+                "Clean Slate Cold Brew", "Iced Americano Focus",
+                "Black Velvet Coffee Cooler", "Espresso Ice Tonic"
+            ]
+        }
+    };
+
+    const coffeeImages = {
+        hot: [
+            "/images/coffee-gallery-1.webp",
+            "/images/coffee-gallery-2.webp",
+            "/images/coffee-gallery-4.webp",
+            "/images/coffee-gallery-6.webp"
+        ],
+        cold: [
+            "/images/coffee-gallery-3.webp",
+            "/images/coffee-gallery-5.webp",
+            "/images/coffee-gallery-7.webp",
+            "/images/coffee-gallery-8.webp"
+        ]
+    };
+
+    let currentRecipe = null;
+
+    function getNextCoffee(mood, temperature) {
+        const key = mood + "|" + temperature;
+        const savedIndexes = JSON.parse(localStorage.getItem("coffeeRotation") || "{}");
+        let choices;
+
+        if (temperature === "any") {
+            const hot = coffeeMenu[mood].hot;
+            const cold = coffeeMenu[mood].cold;
+            choices = [hot[0], cold[0], hot[1], cold[1]];
+        } else {
+            choices = coffeeMenu[mood][temperature];
+        }
+
+        const index = savedIndexes[key] || 0;
+        const coffeeName = choices[index % choices.length];
+        savedIndexes[key] = (index + 1) % choices.length;
+        localStorage.setItem("coffeeRotation", JSON.stringify(savedIndexes));
+
+        const imageType = temperature === "any"
+            ? (index % 2 === 0 ? "hot" : "cold")
+            : temperature;
+
+        return {
+            name: coffeeName,
+            image: coffeeImages[imageType][index % 4],
+            type: imageType
+        };
+    }
+
+
+    /* =========================================
+       FAVOURITES - SAVED IN THIS BROWSER
+    ========================================= */
+
+    function getFavorites() {
+        return JSON.parse(localStorage.getItem("coffeeFavorites") || "[]");
+    }
+
+    function saveFavorites(items) {
+        localStorage.setItem("coffeeFavorites", JSON.stringify(items));
+        renderFavorites();
+    }
+
+    function toggleCurrentFavorite() {
+        if (!currentRecipe) return;
+
+        const favorites = getFavorites();
+        const existing = favorites.findIndex(item => item.name === currentRecipe.name);
+
+        if (existing >= 0) {
+            favorites.splice(existing, 1);
+        } else {
+            favorites.unshift(currentRecipe);
+        }
+
+        saveFavorites(favorites);
+        updateFavoriteButton();
+    }
+
+    function updateFavoriteButton() {
+        const button = document.getElementById("favoriteButton");
+        if (!currentRecipe || !button) return;
+
+        const saved = getFavorites().some(item => item.name === currentRecipe.name);
+        button.classList.toggle("saved", saved);
+        button.innerHTML = saved
+            ? '<span class="favorite-heart" aria-hidden="true">♥</span><span class="favorite-button-text">SAVED TO FAVOURITES</span>'
+            : '<span class="favorite-heart" aria-hidden="true">♡</span><span class="favorite-button-text">ADD TO FAVOURITES</span>';
+    }
+
+    function removeFavorite(name) {
+        saveFavorites(getFavorites().filter(item => item.name !== name));
+        updateFavoriteButton();
+    }
+
+    function renderFavorites() {
+        const favorites = getFavorites();
+        const list = document.getElementById("favoritesList");
+        const count = document.getElementById("favoriteCount");
+
+        count.textContent = favorites.length + (favorites.length === 1 ? " saved" : " saved");
+
+        if (!favorites.length) {
+            list.innerHTML = '<p class="favorites-empty">Your favourite brews will be collected here.</p>';
+            return;
+        }
+
+        list.innerHTML = favorites.map((item, index) => `
+            <article class="favorite-item">
+                <h4>${escapeHTML(item.name)}</h4>
+                <p>${escapeHTML(item.moodLabel || item.mood)} mood · ${escapeHTML(item.type)} coffee</p>
+                <span class="coffee-type-chip">${escapeHTML(item.type)} brew</span>
+                <div class="favorite-actions">
+                    <button type="button" onclick="restoreFavorite(${index})">View recipe ↗</button>
+                    <button type="button" onclick="removeFavoriteByIndex(${index})">Remove ♥</button>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    function removeFavoriteByIndex(index) {
+        const favorites = getFavorites();
+        favorites.splice(index, 1);
+        saveFavorites(favorites);
+        updateFavoriteButton();
+    }
+
+    function restoreFavorite(index) {
+        const item = getFavorites()[index];
+        if (!item) return;
+        currentRecipe = item;
+        document.getElementById("coffeeName").textContent = item.name;
+        document.getElementById("coffeeTypeDisplay").textContent = item.type + " coffee";
+        document.getElementById("ingredients").textContent = item.ingredients || "";
+        document.getElementById("steps").textContent = item.steps || "";
+        document.getElementById("moodMatch").textContent = item.moodMatch || "";
+        document.getElementById("taste").textContent = item.taste || "";
+        document.getElementById("story").textContent = item.story || "";
+        document.getElementById("previewImage").src = item.image;
+        document.getElementById("previewCaption").textContent = item.name;
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("loadingState").style.display = "none";
+        document.getElementById("recipeGrid").style.display = "grid";
+        document.getElementById("statusPill").textContent = "FROM YOUR FAVOURITES ♥";
+        updateFavoriteButton();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        })[character]);
+    }
+
+
+    /* =========================================
+       BREW COFFEE
+    ========================================= */
+
+    async function brewCoffee() {
+        const mood = document.getElementById("mood").value;
+        const temperature = document.getElementById("temperature").value;
+        const button = document.getElementById("brewButton");
+        const empty = document.getElementById("emptyState");
+        const loading = document.getElementById("loadingState");
+        const grid = document.getElementById("recipeGrid");
+
+        const selectedCoffee = getNextCoffee(mood, temperature);
+
+        button.disabled = true;
+        button.textContent = "☕ BREWING...";
+        empty.style.display = "none";
+        grid.style.display = "none";
+        loading.style.display = "flex";
+        document.getElementById("statusPill").textContent = "BREWING...";
+
+        // Show the selected coffee preview on the left immediately.
+        document.getElementById("previewImage").src = selectedCoffee.image;
+        document.getElementById("previewCaption").textContent = selectedCoffee.name;
+
+        try {
+            const query = new URLSearchParams({
+                mood,
+                temperature: selectedCoffee.type,
+                language: selectedLanguage,
+                coffeeName: selectedCoffee.name,
+                customerName
+            });
+
+            const response = await fetch(`/coffee?${query.toString()}`);
+            if (!response.ok) throw new Error("HTTP " + response.status);
+
+            const recommendation = await response.text();
+            const data = parseRecommendation(recommendation);
+
+            currentRecipe = {
+                name: data.name || selectedCoffee.name,
+                mood,
+                moodLabel: document.getElementById("mood").selectedOptions[0].textContent,
+                type: selectedCoffee.type,
+                image: selectedCoffee.image,
+                ingredients: data.ingredients || "",
+                steps: data.steps || "",
+                moodMatch: data.mood || "",
+                taste: data.taste || "",
+                story: data.story || ""
+            };
+
+            document.getElementById("coffeeName").textContent = currentRecipe.name;
+            document.getElementById("coffeeTypeDisplay").textContent = selectedCoffee.type + " coffee";
+            document.getElementById("ingredients").textContent =
+                currentRecipe.ingredients || "Ingredients will be shown here.";
+            document.getElementById("steps").textContent =
+                currentRecipe.steps || "Preparation steps will be shown here.";
+            document.getElementById("moodMatch").textContent =
+                currentRecipe.moodMatch || "Created for your selected mood.";
+            document.getElementById("taste").textContent =
+                currentRecipe.taste || "A balanced, comforting coffee flavour.";
+            document.getElementById("story").textContent =
+                currentRecipe.story || "A little coffee moment made just for you.";
+
+            loading.style.display = "none";
+            grid.style.display = "grid";
+            document.getElementById("statusPill").textContent = "YOUR BREW IS READY ✨";
+            updateFavoriteButton();
+
+        } catch (error) {
+            console.error("Coffee generation error:", error);
+            loading.style.display = "none";
+            empty.style.display = "flex";
+            document.getElementById("emptyTitle").textContent = "Oops! Something went wrong.";
+            document.getElementById("emptyDescription").textContent =
+                "Please check that Spring Boot and Gemini are running, then try again.";
+            document.getElementById("statusPill").textContent = "BREW FAILED";
+        } finally {
+            button.disabled = false;
+            button.textContent = translations[selectedLanguage].brew;
+        }
+    }
+
+
+    /* =========================================
+       PANTRY TO POUR — ingredient-based AI recipes
+    ========================================= */
+    const selectedPantryIngredients = new Set();
+    let currentPantryRecipe = null;
+
+    function switchExperience(mode) {
+        const moodMode = mode === "mood";
+        document.querySelector(".studio-layout").style.display = moodMode ? "grid" : "none";
+        document.getElementById("pantryLayout").hidden = moodMode;
+        document.getElementById("moodModeTab").classList.toggle("active", moodMode);
+        document.getElementById("pantryModeTab").classList.toggle("active", !moodMode);
+        document.getElementById("favoritesSection").style.display = "block";
+    }
+
+    function togglePantryIngredient(button) {
+        const ingredient = button.dataset.ingredient;
+        if (selectedPantryIngredients.has(ingredient)) selectedPantryIngredients.delete(ingredient);
+        else selectedPantryIngredients.add(ingredient);
+        button.classList.toggle("selected", selectedPantryIngredients.has(ingredient));
+        renderSelectedPantryIngredients();
+    }
+
+    function addCustomPantryIngredient() {
+        const input = document.getElementById("customIngredientInput");
+        const value = input.value.trim().replace(/\s+/g, " ");
+        if (!value) return;
+        const existing = [...selectedPantryIngredients].some(item => item.toLowerCase() === value.toLowerCase());
+        if (!existing) selectedPantryIngredients.add(value);
+        input.value = "";
+        renderSelectedPantryIngredients();
+    }
+
+    function removePantryIngredientByIndex(index) {
+        const value = [...selectedPantryIngredients][index];
+        if (value !== undefined) removePantryIngredient(value);
+    }
+
+    function removePantryIngredient(value) {
+        selectedPantryIngredients.delete(value);
+        document.querySelectorAll(".ingredient-chip").forEach(button => {
+            if (button.dataset.ingredient === value) button.classList.remove("selected");
+        });
+        renderSelectedPantryIngredients();
+    }
+
+    function clearPantryIngredients() {
+        selectedPantryIngredients.clear();
+        document.querySelectorAll(".ingredient-chip.selected").forEach(button => button.classList.remove("selected"));
+        renderSelectedPantryIngredients();
+    }
+
+    function renderSelectedPantryIngredients() {
+        const container = document.getElementById("selectedPantryIngredients");
+        if (!selectedPantryIngredients.size) {
+            container.innerHTML = '<span class="pantry-empty-chip">Your selected ingredients will appear here.</span>';
+            return;
+        }
+        container.innerHTML = [...selectedPantryIngredients].map((item, index) =>
+            `<span class="selected-pantry-item">${escapeHTML(item)} <button type="button" aria-label="Remove ingredient" onclick="removePantryIngredientByIndex(${index})">×</button></span>`
+        ).join("");
+    }
+
+    function renderPantryRecipe(recipe) {
+        const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+        const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+        const missing = Array.isArray(recipe.missingIngredients) ? recipe.missingIngredients : [];
+        const type = (recipe.type || "hot").toLowerCase();
+        const image = type === "cold" ? "/images/coffee-gallery-5.webp" : "/images/coffee-gallery-2.webp";
+        const saved = getFavorites().some(item => item.name === recipe.coffeeName);
+        document.getElementById("pantryRecipe").innerHTML = `
+            <div class="pantry-recipe-hero">
+                <div class="pantry-recipe-kicker">✨ YOUR PANTRY CREATION</div>
+                <h2>${escapeHTML(recipe.coffeeName || "Your Custom Coffee")}</h2>
+                <div class="pantry-recipe-meta"><span class="pantry-recipe-badge">${escapeHTML(type)} coffee · ${escapeHTML(recipe.preparationTime || "Home kitchen recipe")}</span>
+                <button type="button" class="pantry-favorite-button" onclick="togglePantryFavorite()">${saved ? "♥ SAVED TO FAVOURITES" : "♡ ADD TO FAVOURITES"}</button></div>
+                <img class="pantry-recipe-image" src="${image}" alt="Coffee recipe preview">
+            </div>
+            <div class="pantry-recipe-grid">
+                <article class="pantry-recipe-card"><h3>🥛 Ingredients</h3><ul>${ingredients.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul></article>
+                <article class="pantry-recipe-card"><h3>👩‍🍳 Preparation</h3><ol>${steps.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ol></article>
+                <article class="pantry-recipe-card"><h3>✨ Taste notes</h3><p>${escapeHTML(recipe.taste || "A delicious coffee made from your pantry.")}</p></article>
+                <article class="pantry-recipe-card"><h3>☕ The barista's note</h3><p>${escapeHTML(recipe.story || "A little creativity from your kitchen.")}</p></article>
+                ${missing.length ? `<article class="pantry-missing full"><strong>Optional / missing ingredients:</strong> ${missing.map(escapeHTML).join(", ")}. You can still make the recipe without these; the AI has prioritised what you selected.</article>` : `<article class="pantry-missing full"><strong>Pantry-friendly!</strong> This recipe is designed around the ingredients you entered.</article>`}
+            </div>`;
+        currentPantryRecipe = {
+            name: recipe.coffeeName || "Your Custom Coffee", mood: "Pantry to Pour", moodLabel: "Pantry to Pour",
+            type, image, ingredients: ingredients.map(x => "• " + x).join("\n"), steps: steps.map((x,i) => (i+1) + ". " + x).join("\n"),
+            moodMatch: "Created using your available home ingredients.", taste: recipe.taste || "", story: recipe.story || "",
+            missingIngredients: missing
+        };
+        currentRecipe = currentPantryRecipe;
+    }
+
+    function togglePantryFavorite() {
+        if (!currentPantryRecipe) return;
+        const favorites = getFavorites();
+        const index = favorites.findIndex(item => item.name === currentPantryRecipe.name);
+        if (index >= 0) favorites.splice(index, 1); else favorites.unshift(currentPantryRecipe);
+        saveFavorites(favorites);
+        renderPantryRecipeFromCurrent();
+    }
+
+    function renderPantryRecipeFromCurrent() {
+        if (!currentPantryRecipe) return;
+        const recipe = {
+            coffeeName: currentPantryRecipe.name, type: currentPantryRecipe.type,
+            ingredients: currentPantryRecipe.ingredients.split("\n").map(x => x.replace(/^•\s*/, "")),
+            steps: currentPantryRecipe.steps.split("\n").map(x => x.replace(/^\d+\.\s*/, "")),
+            taste: currentPantryRecipe.taste, story: currentPantryRecipe.story,
+            missingIngredients: currentPantryRecipe.missingIngredients || []
+        };
+        renderPantryRecipe(recipe);
+    }
+
+    async function generatePantryRecipe() {
+        const ingredients = [...selectedPantryIngredients];
+        if (!ingredients.length) {
+            alert("Please select or type at least one ingredient first.");
+            return;
+        }
+        const button = document.getElementById("pantryGenerateButton");
+        const empty = document.getElementById("pantryEmpty");
+        const loading = document.getElementById("pantryLoading");
+        const result = document.getElementById("pantryRecipe");
+        button.disabled = true; button.textContent = "☕ CREATING YOUR RECIPE...";
+        empty.hidden = true; result.hidden = true; loading.hidden = false;
+        document.getElementById("pantryStatus").textContent = "AI IS CREATING YOUR RECIPE";
+        try {
+            const response = await fetch("/coffee/pantry", {
+                method: "POST", headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({ingredients, temperature: document.getElementById("pantryTemperature").value,
+                    language: selectedLanguage, customerName: customerName || "Coffee lover"})
+            });
+            if (!response.ok) {
+                const message = await response.text();
+                throw new Error(message || "HTTP " + response.status);
+            }
+            const recipe = await response.json();
+            console.log("PANTRY RECIPE RECEIVED:", recipe);
+            console.log("RECIPE JSON:", JSON.stringify(recipe, null, 2));
+            renderPantryRecipe(recipe);
+            loading.hidden = true; result.hidden = false;
+            document.getElementById("pantryStatus").textContent = "YOUR PANTRY BREW IS READY ✨";
+        } catch (error) {
+            console.error("Pantry recipe error:", error);
+            loading.hidden = true; empty.hidden = false;
+            empty.querySelector("h2").textContent = "Our barista needs another try.";
+            empty.querySelector("p").textContent = "We couldn't create the recipe. Check that Spring Boot and Gemini are running, then try again.";
+            document.getElementById("pantryStatus").textContent = "COULD NOT BREW";
+        } finally {
+            button.disabled = false; button.textContent = "CREATE MY PANTRY COFFEE ✨";
+        }
+    }
+
+        /* =========================================
+       INITIAL PAGE SETUP
+    ========================================= */
+
+    // Apply English when the page first loads
+
+    changeLanguage();
+    renderFavorites();
+
+    // Start the welcome tagline animation
+
 </script>
 
 </body>
